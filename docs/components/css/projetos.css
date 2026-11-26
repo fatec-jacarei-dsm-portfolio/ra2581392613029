@@ -23,3 +23,7 @@
 .cartao-projeto__tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
 .cartao-projeto__tags li { font-family: var(--font-mono); font-size: 0.72rem; color: var(--blue-light); background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.25); padding: 4px 10px; border-radius: 999px; }
 .cartao-projeto__acoes { display: flex; gap: 10px; }
+.estado-vazio-projetos { grid-column: 1 / -1; width: min(100%, 560px); padding: 30px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--bg-secondary); text-align: center; }
+.estado-vazio-projetos[hidden] { display: none; }
+.estado-vazio-projetos h3 { font-size: 1.05rem; font-weight: 700; }
+.estado-vazio-projetos p { margin-top: 8px; color: var(--gray); line-height: 1.65; }

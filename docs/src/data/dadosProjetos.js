@@ -22,7 +22,23 @@ export const projetos = [
   repositorio: 'https://github.com/teamzerodsm/ABP-1DSM',
   demonstracao: 'https://abp-1dsm.onrender.com/',
 },
-  
+{
+  id: 'GREENER',
+  titulo: 'GreenER',
+  categoria: 'academico',
+  resumo: {
+    pt: 'Projeto acadêmico (2DSM – 2º Sem. 2026): monitora serviços de software, estima consumo energético e impacto ambiental (CO₂e) e compara serviços em dashboards.',
+    en: 'Academic project (2DSM – 2nd Sem. 2026): monitors software services, estimates energy consumption and environmental impact (CO₂e), and compares services in dashboards.'
+  },
+  descricao: {
+    pt: 'Segundo projeto acadêmico desenvolvido em equipe, no qual atuei como Product Owner, contribuindo para a estruturação do projeto, organização do repositório e estrutura do código. Também participei ativamente do design e desenvolvimento do front-end da aplicação.',
+    en: 'My second academic team project, in which I worked as Product Owner, contributing to project structuring, repository organization, and code structure. I also actively participated in the design and front-end development of the application.'
+  },
+  tecnologias: ['React', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub', 'Figma'],
+  imagens: ['assets/projetos/abp2/home.png', 'assets/projetos/abp2/inicio.png', 'assets/projetos/abp2/perfil.png', 'assets/projetos/abp2/regioes.png', 'assets/projetos/abp2/graficos.png', 'assets/projetos/abp2/dadosComparativos.png', 'assets/projetos/abp2/coletas.png'],
+  repositorio: 'https://github.com/Team-Zero-DSM/GreenER',
+  demonstracao: 'https://green-er.vercel.app'
+},
 {
   id: 'RGB',
   titulo: 'RGB Lab',
@@ -59,6 +75,9 @@ export const projetos = [
   demonstracao: 'https://busca-cep-onuf.vercel.app/',
 }
   /*
+
+  projeto profissional exemplo
+
   {
     id: 'id',
     titulo: 'nome',

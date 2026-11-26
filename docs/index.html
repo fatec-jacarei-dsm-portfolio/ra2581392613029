@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Henrique Bueno — Desenvolvedor Full Stack</title>
-<meta name="description" content="Portfólio de Henrique Bueno, estudante de Desenvolvimento de Software Full Stack. Projetos, habilidades, certificados e contato.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Portfólio de Henrique Bueno, estudante de Desenvolvimento de Software Full Stack. Projetos, habilidades, formação, certificados e contato.">
+<link rel="preload" href="assets/fontes/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="components/css/fontes.css">
 <link rel="stylesheet" href="components/css/variaveis.css">
 <link rel="stylesheet" href="components/css/estilos.css">
 </head>
@@ -37,6 +36,7 @@
   <symbol id="icon-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.7 2.7 0 1 1 4 2.4c-.9.6-1.3 1-1.3 2"/><circle cx="12" cy="17" r=".2" fill="currentColor" stroke="currentColor" stroke-width="1.6"/></symbol>
   <symbol id="icon-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="20" r="1.1" fill="currentColor" stroke="none"/><path d="M2.5 3.5h2.7l2 12.3h11l1.8-8.3H6"/></symbol>
   <symbol id="icon-code" viewBox="0 0 24 24"><path d="m8.5 8-4.2 4 4.2 4"/><path d="m15.5 8 4.2 4-4.2 4"/><line x1="13.2" y1="5.5" x2="10.8" y2="18.5"/></symbol>
+  <symbol id="icon-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5-10 4.5Z"/><path d="M6 11.8V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.2"/><line x1="22" y1="9.5" x2="22" y2="15"/></symbol>
   <symbol id="icon-arrow-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><path d="m6 11 6-6 6 6"/></symbol>
 </svg>
 
@@ -48,7 +48,7 @@
     <ul class="menu__links" id="menu-links">
       <li><a href="#inicio" class="menu__link" data-i18n="navegacao.inicio"></a></li>
       <li><a href="#projetos" class="menu__link" data-i18n="navegacao.projetos"></a></li>
-      <li><a href="#certificados" class="menu__link" data-i18n="navegacao.certificados"></a></li>
+      <li><a href="#formacao" class="menu__link" data-i18n="navegacao.formacao"></a></li>
       <li><a href="#sobre" class="menu__link" data-i18n="navegacao.sobre"></a></li>
       <li><a href="#habilidades" class="menu__link" data-i18n="navegacao.habilidades"></a></li>
       <li><a href="#contato" class="menu__link menu__link--acao" data-i18n="navegacao.contato"></a></li>
@@ -142,15 +142,21 @@
     </div>
   </section>
 
-  <!-- ============ CERTIFICADOS ============ -->
-  <section class="secao secao--alternativa" id="certificados">
+  <!-- ============ FORMAÇÃO E CERTIFICADOS ============ -->
+  <section class="secao secao--alternativa" id="formacao">
     <div class="container">
       <div class="secao__cabecalho">
-        <h2 class="secao__titulo" data-i18n="secoes.certificados.titulo"></h2>
-        <p class="secao__descricao" data-i18n="secoes.certificados.descricao"></p>
+        <h2 class="secao__titulo" data-i18n="secoes.formacao.titulo"></h2>
+        <p class="secao__descricao" data-i18n="secoes.formacao.descricao"></p>
       </div>
 
-      <div class="certificados" id="grade-certificados"></div>
+      <div class="projetos-filtros formacao-abas" role="tablist" aria-label="Formação e certificados">
+        <button type="button" class="filtro-projeto aba-formacao ativo" role="tab" id="aba-certificados" aria-controls="painel-certificados" aria-selected="true" data-aba="certificados" data-i18n="abasFormacao.certificados"></button>
+        <button type="button" class="filtro-projeto aba-formacao" role="tab" id="aba-formacao" aria-controls="painel-formacao" aria-selected="false" data-aba="formacao" data-i18n="abasFormacao.formacao"></button>
+      </div>
+
+      <div class="certificados" id="painel-certificados" role="tabpanel" aria-labelledby="aba-certificados"></div>
+      <div class="formacoes" id="painel-formacao" role="tabpanel" aria-labelledby="aba-formacao" hidden></div>
     </div>
   </section>
 
@@ -213,15 +219,15 @@
 
     <nav class="rodape__links" aria-label="Links rápidos">
       <a href="#projetos" data-i18n="navegacao.projetos"></a>
-      <a href="#certificados" data-i18n="navegacao.certificados"></a>
+      <a href="#formacao" data-i18n="navegacao.formacao"></a>
       <a href="#sobre" data-i18n="navegacao.sobre"></a>
       <a href="#habilidades" data-i18n="navegacao.habilidades"></a>
       <a href="#contato" data-i18n="navegacao.contato"></a>
     </nav>
 
     <div class="rodape__social">
-      <a href="#" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#icon-github"></use></svg></a>
-      <a href="#" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+      <a href="https://github.com/Henri-Bueno" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+      <a href="https://www.linkedin.com/in/henrique-m-bueno/" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg class="icone" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
     </div>
   </div>
 
@@ -250,8 +256,8 @@
     </div>
     <p class="modal__descricao"></p>
     <div class="modal__acoes">
-      <a class="botao botao--sm botao--secundario botao--shine modal__github" target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="acoes.github">GitHub</span></a>
-      <a class="botao botao--sm botao--primario botao--gradiente modal__demo" target="_blank" rel="noopener noreferrer" href="#"><span data-i18n="acoes.demo">Demo</span> <svg class="icone icone--sm" aria-hidden="true"><use href="#icon-external"></use></svg></a>
+      <a class="botao botao--sm botao--secundario botao--shine modal__github" target="_blank" rel="noopener noreferrer" href="https://github.com/Henri-Bueno"><span data-i18n="acoes.github">GitHub</span></a>
+      <a class="botao botao--sm botao--primario botao--gradiente modal__demo" target="_blank" rel="noopener noreferrer" href="https://github.com/Henri-Bueno"><span data-i18n="acoes.demo">Demo</span> <svg class="icone icone--sm" aria-hidden="true"><use href="#icon-external"></use></svg></a>
     </div>
   </div>
 </div>

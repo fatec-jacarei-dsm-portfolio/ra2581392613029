@@ -1,11 +1,21 @@
 export const secoes = {
   projetos: {
-    pt: { titulo: 'Projetos', descricao: 'Uma seleção de projetos por categoria.' },
-    en: { titulo: 'Projects', descricao: 'A selection of projects by category.' }
+    pt: {
+      titulo: 'Projetos',
+      descricao: 'Uma seleção de projetos por categoria.',
+      vazioTitulo: 'Projetos profissionais em desenvolvimento',
+      vazioDescricao: 'Ainda não há projetos profissionais publicados. Estou desenvolvendo minha experiência por meio dos projetos acadêmicos e pessoais apresentados no portfólio.'
+    },
+    en: {
+      titulo: 'Projects',
+      descricao: 'A selection of projects by category.',
+      vazioTitulo: 'Professional projects in development',
+      vazioDescricao: 'No professional projects have been published yet. I am building experience through the academic and personal projects featured in this portfolio.'
+    }
   },
-  certificados: {
-    pt: { titulo: 'Certificações', descricao: 'Cursos e formações concluídos.' },
-    en: { titulo: 'Certificates', descricao: 'Courses and training completed.' }
+  formacao: {
+    pt: { titulo: 'Formação e certificados', descricao: 'Formação acadêmica em andamento e cursos concluídos.' },
+    en: { titulo: 'Education & certificates', descricao: 'Ongoing academic education and completed courses.' }
   },
   sobre: {
     pt: { titulo: 'Sobre mim', descricao: 'Conheça minha trajetória, forma de aprender e objetivos profissionais.' },
@@ -19,6 +29,11 @@ export const secoes = {
     pt: { titulo: 'Contato', descricao: 'Conecte-se comigo.' },
     en: { titulo: 'Contact', descricao: 'Connect with me.' }
   }
+};
+
+export const abasFormacao = {
+  pt: { formacao: 'Formação acadêmica', certificados: 'Certificados' },
+  en: { formacao: 'Education', certificados: 'Certificates' }
 };
 
 export const acoes = {

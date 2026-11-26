@@ -101,7 +101,7 @@ function renderizarHabilidades() {
         <div class="tecnologias">
           ${icones.map((icone) => `
             <div class="tecnologia tecnologia--habilidade">
-              <img class="icone-habilidade" src="https://skillicons.dev/icons?i=${icone}" alt="${icone}" loading="lazy">
+              <img class="icone-habilidade${icone === 'github' ? ' icone-habilidade--claro' : ''}" src="assets/icones/${icone}.svg" alt="${icone}" title="${icone}" width="48" height="48" loading="lazy">
             </div>
           `).join('')}
         </div>
@@ -123,7 +123,8 @@ function renderizarProjetos() {
   const container = document.getElementById('grade-projetos');
   if (!container) return;
 
-  container.innerHTML = dadosPortfolio.projetos.map((projeto) => `
+  const { vazioTitulo, vazioDescricao } = dadosPortfolio.secoes.projetos[estado.idioma];
+  const cartoes = dadosPortfolio.projetos.map((projeto) => `
     <article class="cartao-projeto efeito-glow" data-categoria="${projeto.categoria}" data-projeto-id="${projeto.id}">
       <div class="cartao-projeto__midia cartao-projeto__midia--${varianteCapaPorId[projeto.id] || 'a'}">
         ${projeto.imagens?.length ? `
@@ -142,13 +143,20 @@ function renderizarProjetos() {
         </ul>
         <div class="cartao-projeto__acoes">
           <button type="button" class="botao botao--sm botao--secundario botao--shine cartao-projeto__ver-mais">${dadosPortfolio.acoes[estado.idioma].verMais}</button>
-          <a href="${projeto.demonstracao}" class="botao botao--sm botao--primario botao--gradiente">
+          ${projeto.demonstracao ? `<a href="${projeto.demonstracao}" class="botao botao--sm botao--primario botao--gradiente">
             ${dadosPortfolio.acoes[estado.idioma].demo} <svg class="icone icone--sm" aria-hidden="true"><use href="#icon-external"></use></svg>
-          </a>
+          </a>` : ''}
         </div>
       </div>
     </article>
   `).join('');
+
+  container.innerHTML = `${cartoes}
+    <div class="estado-vazio-projetos" id="estado-vazio-projetos" role="status" hidden>
+      <h3>${vazioTitulo}</h3>
+      <p>${vazioDescricao}</p>
+    </div>
+  `;
 }
 
 function iniciarGaleriasProjetos() {
@@ -219,6 +227,8 @@ function iniciarModalProjeto() {
     }
     botaoDemo.href = projeto.demonstracao;
     botaoGithub.href = projeto.repositorio;
+    botaoDemo.hidden = !projeto.demonstracao;
+    botaoGithub.hidden = !projeto.repositorio;
     modal.classList.add('aberto');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -246,7 +256,7 @@ function iniciarModalProjeto() {
 }
 
 function renderizarCertificados() {
-  const container = document.getElementById('grade-certificados');
+  const container = document.getElementById('painel-certificados');
   if (!container) return;
 
   container.innerHTML = dadosPortfolio.certificados.map((item) => `
@@ -260,6 +270,29 @@ function renderizarCertificados() {
         <svg class="icone icone--sm" aria-hidden="true"><use href="#icon-calendar"></use></svg> ${item.data}
       </p>
       <button type="button" class="botao botao--sm botao--secundario botao--shine cartao-certificado__botao">${dadosPortfolio.acoes[estado.idioma].verCertificado}</button>
+    </article>
+  `).join('');
+}
+
+function renderizarFormacoes() {
+  const container = document.getElementById('painel-formacao');
+  if (!container) return;
+
+  container.innerHTML = dadosPortfolio.formacoes.map((item) => `
+    <article class="cartao-formacao efeito-glow">
+      <span class="cartao-formacao__icone">
+        <svg class="icone" aria-hidden="true"><use href="#icon-cap"></use></svg>
+      </span>
+      <div class="cartao-formacao__corpo">
+        <h3 class="cartao-formacao__titulo">${item.titulo[estado.idioma]}</h3>
+        <p class="cartao-formacao__instituicao">${item.instituicao}</p>
+        <div class="cartao-formacao__meta">
+          <span class="cartao-formacao__periodo">
+            <svg class="icone icone--sm" aria-hidden="true"><use href="#icon-calendar"></use></svg> ${item.periodo[estado.idioma]}
+          </span>
+          <span class="cartao-formacao__status">${item.status[estado.idioma]}</span>
+        </div>
+      </div>
     </article>
   `).join('');
 }
@@ -286,6 +319,7 @@ function renderizarTudo() {
   renderizarHabilidades();
   renderizarIdiomas();
   renderizarProjetos();
+  renderizarFormacoes();
   renderizarCertificados();
   renderizarLinksSociais();
 }
@@ -321,7 +355,7 @@ function iniciarSeletorIdioma() {
     atualizarInterfaceIdioma();
     renderizarTudo();
     // Re-aplica o filtro de projetos ativo, já que os cards foram recriados.
-    const filtroAtivo = document.querySelector('.filtro-projeto.ativo')?.dataset.filtro || 'todos';
+    const filtroAtivo = document.querySelector('.filtro-projeto[data-filtro].ativo')?.dataset.filtro || 'todos';
     aplicarFiltroProjetos(filtroAtivo);
   });
 }
@@ -329,13 +363,18 @@ function iniciarSeletorIdioma() {
 /* ---------- Filtro de projetos ---------- */
 
 function aplicarFiltroProjetos(categoria) {
-  const botoes = document.querySelectorAll('.filtro-projeto');
+  const botoes = document.querySelectorAll('.filtro-projeto[data-filtro]');
   const cartoes = document.querySelectorAll('.cartao-projeto');
 
   cartoes.forEach((cartao) => {
     const deveMostrar = categoria === 'todos' || cartao.dataset.categoria === categoria;
     cartao.classList.toggle('oculto', !deveMostrar);
   });
+
+  const estadoVazio = document.getElementById('estado-vazio-projetos');
+  if (estadoVazio) {
+    estadoVazio.hidden = [...cartoes].some((cartao) => !cartao.classList.contains('oculto'));
+  }
 
   botoes.forEach((botao) => {
     const estaAtivo = botao.dataset.filtro === categoria;
@@ -345,7 +384,7 @@ function aplicarFiltroProjetos(categoria) {
 }
 
 function iniciarFiltroProjetos() {
-  const botoes = document.querySelectorAll('.filtro-projeto');
+  const botoes = document.querySelectorAll('.filtro-projeto[data-filtro]');
   if (!botoes.length) return;
 
   botoes.forEach((botao) => {
@@ -355,11 +394,46 @@ function iniciarFiltroProjetos() {
   aplicarFiltroProjetos('todos');
 }
 
+/* ---------- Abas: Formação acadêmica / Certificados ---------- */
+
+function iniciarAbasFormacao() {
+  const abas = document.querySelectorAll('.aba-formacao');
+  if (!abas.length) return;
+
+  const painelDe = (aba) => document.getElementById(aba.getAttribute('aria-controls'));
+
+  const selecionar = (abaAlvo) => {
+    abas.forEach((aba) => {
+      const ativa = aba === abaAlvo;
+      aba.classList.toggle('ativo', ativa);
+      aba.setAttribute('aria-selected', String(ativa));
+      aba.tabIndex = ativa ? 0 : -1;
+      const painel = painelDe(aba);
+      if (painel) painel.hidden = !ativa;
+    });
+    // Cards de um painel que estava oculto nunca foram observados: mostra direto.
+    painelDe(abaAlvo)?.querySelectorAll('.entrada').forEach((el) => el.classList.add('visivel'));
+  };
+
+  abas.forEach((aba, indice) => {
+    aba.addEventListener('click', () => selecionar(aba));
+    aba.addEventListener('keydown', (evento) => {
+      if (evento.key !== 'ArrowRight' && evento.key !== 'ArrowLeft') return;
+      const deslocamento = evento.key === 'ArrowRight' ? 1 : -1;
+      const proxima = abas[(indice + deslocamento + abas.length) % abas.length];
+      selecionar(proxima);
+      proxima.focus();
+    });
+  });
+
+  selecionar(document.querySelector('.aba-formacao.ativo') || abas[0]);
+}
+
 /* ---------- Modal de certificado ---------- */
 
 function iniciarModalCertificado() {
   const modal = document.getElementById('modal-certificado');
-  const container = document.getElementById('grade-certificados');
+  const container = document.getElementById('painel-certificados');
   const sobreposicao = document.getElementById('sobreposicao-modal-certificado');
   const botaoFechar = document.getElementById('fechar-modal-certificado');
   if (!modal || !container || !container.querySelector('.cartao-certificado__botao')) return;
@@ -482,7 +556,7 @@ function iniciarNavegacaoAtiva() {
 
 function iniciarAnimacoesEntrada(movimentoReduzido) {
   const alvos = document.querySelectorAll(
-    '.sobre__introducao, .cartao, .habilidades__grupo, .cartao-projeto, .cartao-certificado'
+    '.sobre__introducao, .cartao, .habilidades__grupo, .cartao-projeto, .cartao-formacao, .cartao-certificado'
   );
   if (!alvos.length) return;
 
@@ -527,6 +601,7 @@ function inicializarPortfolio() {
   iniciarNavegacaoAtiva();
   iniciarSeletorIdioma();
   iniciarFiltroProjetos();
+  iniciarAbasFormacao();
   iniciarGaleriasProjetos();
   iniciarModalProjeto();
   iniciarModalCertificado();
